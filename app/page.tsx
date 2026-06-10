@@ -1,65 +1,105 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, FileCheck2, FileOutput, FormInput, LayoutTemplate } from "lucide-react";
+import { PageShell } from "@/components/layout/app-shell";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default function Home() {
+const workflowSteps = [
+  {
+    title: "Template",
+    description: "Start from a versioned compliance HTML template converted from an existing PDF/form.",
+    icon: LayoutTemplate,
+  },
+  {
+    title: "Dynamic Data",
+    description: "Populate fields from a form, CRM, or API payload with validated business data.",
+    icon: FormInput,
+  },
+  {
+    title: "Preview",
+    description: "Review a live HTML document preview before exporting the final artifact.",
+    icon: FileCheck2,
+  },
+  {
+    title: "Generate PDF",
+    description: "Convert the populated HTML into a print-ready letter-size PDF for download.",
+    icon: FileOutput,
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PageShell currentPath="/">
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="grid lg:grid-cols-2">
+          <div className="p-8 sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+              PDF Compliance Automation Demo
+            </p>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+              Template → Dynamic Data → Preview → Generate PDF
+            </h1>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">
+              This demo shows how an existing compliance PDF can become a reusable
+              HTML template, be filled with dynamic data, previewed in the browser,
+              and exported as a polished PDF document.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link href="/templates">
+                  Start Demo
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/history">View Mock History</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="bg-slate-900 p-8 text-white sm:p-10">
+            <h2 className="text-lg font-semibold">What this proves</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-200">
+              <li>• Existing compliance forms can be converted into maintainable HTML templates.</li>
+              <li>• Dynamic field mapping supports real onboarding and audit workflows.</li>
+              <li>• Live preview and PDF output can share the same rendering pipeline.</li>
+              <li>• The architecture is ready to connect to CRM, storage, and audit systems.</li>
+            </ul>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {workflowSteps.map((step) => (
+          <Card key={step.title}>
+            <CardHeader>
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
+                <step.icon className="h-5 w-5" />
+              </div>
+              <CardTitle>{step.title}</CardTitle>
+              <CardDescription>{step.description}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
+
+      <section className="mt-10">
+        <Card>
+          <CardHeader>
+            <CardTitle>Demo Workflow</CardTitle>
+            <CardDescription>
+              Follow these steps to experience the end-to-end compliance document flow.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ol className="space-y-3 text-sm text-slate-700">
+              <li>1. Open the template library and choose Vendor Compliance Certificate.</li>
+              <li>2. Fill or adjust the dynamic form fields and checklist items.</li>
+              <li>3. Confirm the live HTML preview matches your expectations.</li>
+              <li>4. Click Generate PDF to download the populated compliance document.</li>
+            </ol>
+          </CardContent>
+        </Card>
+      </section>
+    </PageShell>
   );
 }
