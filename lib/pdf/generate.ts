@@ -25,10 +25,10 @@ export async function generatePdfFromHtml({
       format: "Letter",
       printBackground: true,
       margin: {
-        top: "0.6in",
-        right: "0.65in",
-        bottom: "0.75in",
-        left: "0.65in",
+        top: "0",
+        right: "0",
+        bottom: "0",
+        left: "0",
       },
     });
 

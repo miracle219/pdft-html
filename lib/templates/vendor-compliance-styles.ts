@@ -3,7 +3,7 @@ export const VENDOR_COMPLIANCE_TEMPLATE_VERSION = "1.2.0";
 export const vendorComplianceDocumentStyles = `
   @page {
     size: letter;
-    margin: 0.6in 0.65in 0.75in 0.65in;
+    margin: 0;
   }
 
   * {
@@ -15,6 +15,7 @@ export const vendorComplianceDocumentStyles = `
   html, body {
     width: 8.5in;
     min-height: 11in;
+    margin: 0;
     font-family: Georgia, "Times New Roman", Times, serif;
     font-size: 11pt;
     line-height: 1.45;
@@ -26,7 +27,9 @@ export const vendorComplianceDocumentStyles = `
 
   .document {
     width: 100%;
-    min-height: 9.7in;
+    min-height: 11in;
+    box-sizing: border-box;
+    padding: 0.6in 0.65in 0.75in 0.65in;
     display: flex;
     flex-direction: column;
   }
@@ -129,6 +132,7 @@ export const vendorComplianceDocumentStyles = `
 
   .field {
     margin-bottom: 6px;
+    min-width: 0;
   }
 
   .field-label {
@@ -144,6 +148,8 @@ export const vendorComplianceDocumentStyles = `
   .field-value {
     font-size: 11pt;
     color: #0f172a;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .checklist {
@@ -159,6 +165,7 @@ export const vendorComplianceDocumentStyles = `
     gap: 8px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 10pt;
+    min-width: 0;
   }
 
   .check-box {

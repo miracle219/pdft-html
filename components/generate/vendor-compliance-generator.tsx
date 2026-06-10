@@ -128,8 +128,8 @@ export function VendorComplianceGenerator() {
         </div>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
+      <div className="grid items-stretch gap-6 xl:grid-cols-[minmax(340px,420px)_1fr]">
+        <Card className="h-fit">
           <CardHeader>
             <CardTitle>Dynamic Input Form</CardTitle>
             <CardDescription>
@@ -298,20 +298,20 @@ export function VendorComplianceGenerator() {
           </CardContent>
         </Card>
 
-        <Card className="overflow-hidden">
+        <Card className="flex min-h-[calc(100vh-12rem)] flex-col">
           <CardHeader>
             <CardTitle>Live HTML Preview</CardTitle>
             <CardDescription>
               This preview uses the same HTML template that is converted to PDF.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="overflow-auto rounded-lg border border-slate-200 bg-slate-100 p-4">
-              <div className="mx-auto w-full max-w-[816px] bg-white shadow-lg">
+          <CardContent className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-0 flex-1 overflow-auto rounded-lg border border-slate-200 bg-slate-100 p-6">
+              <div className="mx-auto w-fit max-w-full">
                 <iframe
                   title="Compliance document preview"
                   srcDoc={previewHtml}
-                  className="h-[1056px] w-full border-0"
+                  className="block h-[1056px] w-[816px] max-w-full border-0 bg-white shadow-lg"
                 />
               </div>
             </div>
